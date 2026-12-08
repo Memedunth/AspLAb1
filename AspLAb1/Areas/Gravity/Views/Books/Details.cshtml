@@ -2,6 +2,7 @@
 
 @{
     ViewData["Title"] = "Szczegóły książki";
+    var orderStats = ViewBag.OrderStats as BookOrderStats;
 }
 
 <h1>Szczegóły książki</h1>
@@ -72,6 +73,22 @@
             else
             {
                 <span class="text-muted">Brak przypisanych autorów</span>
+            }
+        </dd>
+        <dt class="col-sm-2">Zamówienia</dt>
+        <dd class="col-sm-10">
+            @if (orderStats != null && orderStats.OrderCount > 0)
+            {
+                <span class="badge bg-info text-dark me-2">Zamówiona @orderStats.OrderCount raz(y)</span>
+                <span>Średnia cena: <strong>@(orderStats.AveragePrice?.ToString("F2") ?? "—")</strong></span>
+                @if (orderStats.LastOrderDate.HasValue)
+                {
+                    <span class="text-muted ms-2">(ostatnie zamówienie: @orderStats.LastOrderDate.Value.ToString("yyyy-MM-dd"))</span>
+                }
+            }
+            else
+            {
+                <span class="text-muted">Brak zamówień w historii</span>
             }
         </dd>
     </dl>

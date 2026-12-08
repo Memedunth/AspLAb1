@@ -60,6 +60,17 @@ public class BooksController : Controller
             .FirstOrDefaultAsync(m => m.BookId == id);
         if (book == null) return NotFound();
 
+        var orderStats = await _context.OrderLines
+            .AsNoTracking()
+            .Where(ol => ol.BookId == id)
+            .GroupBy(_ => 1)
+            .Select(g => new BookOrderStats(
+                g.Count(),
+                g.Average(ol => ol.Price),
+                g.Max(ol => ol.Order != null ? ol.Order.OrderDate : null)))
+            .FirstOrDefaultAsync() ?? new BookOrderStats(0, null, null);
+
+        ViewBag.OrderStats = orderStats;
         return View(book);
     }
 

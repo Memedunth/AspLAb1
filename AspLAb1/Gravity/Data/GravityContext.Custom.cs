@@ -11,5 +11,7 @@ public partial class GravityContext
         modelBuilder.Entity<Author>().Property(e => e.AuthorId).ValueGeneratedOnAdd();
         modelBuilder.Entity<Publisher>().Property(e => e.PublisherId).ValueGeneratedOnAdd();
         modelBuilder.Entity<BookLanguage>().Property(e => e.LanguageId).ValueGeneratedOnAdd();
+        modelBuilder.Entity<CustOrder>().Property(e => e.OrderId).ValueGeneratedOnAdd();
+        modelBuilder.Entity<OrderLine>().Property(e => e.LineId).ValueGeneratedOnAdd();
     }
 }
