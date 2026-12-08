@@ -1,5 +1,6 @@
 using AspLAb1.Data;
 using AspLAb1.Filters;
+using AspLAb1.Gravity.Data;
 using AspLAb1.Middleware;
 using AspLAb1.Services;
 using Microsoft.EntityFrameworkCore;
@@ -13,6 +14,8 @@ builder.Services.AddControllersWithViews(options =>
 });
 builder.Services.AddDbContext<AppDbContext>(o =>
     o.UseSqlite(builder.Configuration.GetConnectionString("Default")));
+builder.Services.AddDbContext<GravityContext>(o =>
+    o.UseSqlite(builder.Configuration.GetConnectionString("Gravity")));
 builder.Services.AddScoped<IBookService, BookService>();
 builder.Services.AddScoped<LogActionFilter>();
 builder.Services.AddSingleton<RequestStats>();
