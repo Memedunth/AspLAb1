@@ -52,6 +52,7 @@ app.MapControllerRoute("books-by-isbn", "books/isbn/{isbn:regex(^\\d{{13}}$)}",
     new { controller = "Book", action = "ByIsbn" });
 app.MapControllerRoute("docs", "docs/{*path}",
     new { controller = "Home", action = "Docs" });
+app.MapAreaControllerRoute("gravity-area", "Gravity", "Gravity/{controller=Books}/{action=Index}/{id?}");
 app.MapControllerRoute("admin-area", "{area:exists}/{controller=Dashboard}/{action=Index}/{id?}");
 app.MapControllerRoute(
     name: "default",
