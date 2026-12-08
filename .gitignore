@@ -10,6 +10,7 @@ obj/
 
 ## SQLite runtime files
 *.db
+!AspLAb1/App_Data/gravity.db
 *.db-shm
 *.db-wal
 
