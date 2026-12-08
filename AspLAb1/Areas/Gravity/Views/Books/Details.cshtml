@@ -21,12 +21,53 @@
         <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Language)</dt>
         <dd class="col-sm-10">@(Model.Language?.LanguageName ?? "—")</dd>
         <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Publisher)</dt>
-        <dd class="col-sm-10">@(Model.Publisher?.PublisherName ?? "—")</dd>
+        <dd class="col-sm-10">
+            @if (Model.Publisher != null)
+            {
+                <a asp-controller="Publishers" asp-action="Details" asp-route-id="@Model.PublisherId">@Model.Publisher.PublisherName</a>
+            }
+            else
+            {
+                <span>—</span>
+            }
+        </dd>
         <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Authors)</dt>
         <dd class="col-sm-10">
             @if (Model.Authors.Any())
             {
-                @string.Join(", ", Model.Authors.Select(a => a.AuthorName))
+                <ul class="list-unstyled mb-0">
+                    @foreach (var author in Model.Authors.OrderBy(a => a.AuthorName))
+                    {
+                        var otherBooks = author.Books
+                            .Where(b => b.BookId != Model.BookId)
+                            .OrderBy(b => b.Title)
+                            .Take(10)
+                            .ToList();
+                        <li class="mb-2">
+                            <strong>
+                                <a asp-controller="Authors" asp-action="Details" asp-route-id="@author.AuthorId">@author.AuthorName</a>
+                            </strong>
+                            @if (otherBooks.Any())
+                            {
+                                <div class="small text-muted mt-1">
+                                    Inne książki autora (@(author.Books.Count - 1)):
+                                    <ul class="mb-0">
+                                        @foreach (var other in otherBooks)
+                                        {
+                                            <li>
+                                                <a asp-controller="Books" asp-action="Details" asp-route-id="@other.BookId">@other.Title</a>
+                                                @if (other.PublicationDate.HasValue)
+                                                {
+                                                    <span class="text-muted">(@other.PublicationDate.Value.Year)</span>
+                                                }
+                                            </li>
+                                        }
+                                    </ul>
+                                </div>
+                            }
+                        </li>
+                    }
+                </ul>
             }
             else
             {
@@ -37,5 +78,6 @@
 </div>
 <div>
     <a asp-action="Edit" asp-route-id="@Model.BookId" class="btn btn-primary">Edytuj</a>
+    <a asp-action="Delete" asp-route-id="@Model.BookId" class="btn btn-outline-danger">Usuń</a>
     <a asp-action="Index" class="btn btn-secondary">Powrót do listy</a>
 </div>

@@ -25,6 +25,8 @@ public class AuthorsController : Controller
         if (id == null) return NotFound();
 
         var author = await _context.Authors
+            .AsNoTracking()
+            .Include(a => a.Books)
             .FirstOrDefaultAsync(m => m.AuthorId == id);
         if (author == null) return NotFound();
 

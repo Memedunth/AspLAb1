@@ -11,6 +11,28 @@
     <dl class="row">
         <dt class="col-sm-2">@Html.DisplayNameFor(model => model.AuthorName)</dt>
         <dd class="col-sm-10">@Html.DisplayFor(model => model.AuthorName)</dd>
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Books) (@Model.Books.Count)</dt>
+        <dd class="col-sm-10">
+            @if (Model.Books.Any())
+            {
+                <ul class="mb-0">
+                    @foreach (var book in Model.Books.OrderBy(b => b.Title))
+                    {
+                        <li>
+                            <a asp-controller="Books" asp-action="Details" asp-route-id="@book.BookId">@book.Title</a>
+                            @if (book.PublicationDate.HasValue)
+                            {
+                                <span class="text-muted">(@book.PublicationDate.Value.Year)</span>
+                            }
+                        </li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <span class="text-muted">Brak przypisanych książek</span>
+            }
+        </dd>
     </dl>
 </div>
 <div>

@@ -15,7 +15,13 @@ builder.Services.AddControllersWithViews(options =>
 builder.Services.AddDbContext<AppDbContext>(o =>
     o.UseSqlite(builder.Configuration.GetConnectionString("Default")));
 builder.Services.AddDbContext<GravityContext>(o =>
-    o.UseSqlite(builder.Configuration.GetConnectionString("Gravity")));
+{
+    o.UseSqlite(builder.Configuration.GetConnectionString("Gravity"));
+    if (builder.Configuration.GetValue<bool>("EfLazyLoading"))
+    {
+        o.UseLazyLoadingProxies();
+    }
+});
 builder.Services.AddScoped<IBookService, BookService>();
 builder.Services.AddScoped<LogActionFilter>();
 builder.Services.AddSingleton<RequestStats>();

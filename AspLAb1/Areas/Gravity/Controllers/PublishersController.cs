@@ -25,6 +25,8 @@ public class PublishersController : Controller
         if (id == null) return NotFound();
 
         var publisher = await _context.Publishers
+            .AsNoTracking()
+            .Include(p => p.Books)
             .FirstOrDefaultAsync(m => m.PublisherId == id);
         if (publisher == null) return NotFound();
 
