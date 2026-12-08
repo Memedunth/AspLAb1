@@ -1,5 +1,6 @@
 using AspLAb1.Gravity.Data;
 using AspLAb1.Gravity.Models;
+using AspLAb1.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -15,9 +16,30 @@ public class AuthorsController : Controller
         _context = context;
     }
 
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(int page = 1, string? search = null)
     {
-        return View(await _context.Authors.ToListAsync());
+        const int pageSize = 20;
+        IQueryable<Author> q = _context.Authors.AsNoTracking();
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var pattern = $"%{search.Trim()}%";
+            q = q.Where(a => EF.Functions.Like(a.AuthorName!, pattern));
+        }
+
+        var total = await q.CountAsync();
+        page = Math.Clamp(page, 1, Math.Max(1, (int)Math.Ceiling(total / (double)pageSize)));
+
+        var items = await q
+            .OrderBy(a => a.AuthorName)
+            .ThenBy(a => a.AuthorId)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .Select(a => new AuthorListItem(a.AuthorId, a.AuthorName, a.Books.Count))
+            .ToListAsync();
+
+        ViewBag.Search = search;
+        return View(new PagedResult<AuthorListItem>(items, page, pageSize, total));
     }
 
     public async Task<IActionResult> Details(int? id)
