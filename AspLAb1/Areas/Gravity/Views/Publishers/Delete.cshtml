@@ -1,14 +1,13 @@
 @model Publisher
 
 @{
-    ViewData["Title"] = "Delete";
+    ViewData["Title"] = "Usuń wydawcę";
 }
 
-<h1>Delete</h1>
+<h1>Usuń wydawcę</h1>
 
-<h3>Are you sure you want to delete this?</h3>
+<h5 class="text-danger">Czy na pewno chcesz usunąć tego wydawcę?</h5>
 <div>
-    <h4>Publisher</h4>
     <hr />
     <dl class="row">
         <dt class="col-sm-2">@Html.DisplayNameFor(model => model.PublisherName)</dt>
@@ -17,7 +16,7 @@
 
     <form asp-action="Delete">
         <input type="hidden" asp-for="PublisherId" />
-        <input type="submit" value="Delete" class="btn btn-danger" /> |
-        <a asp-action="Index">Back to List</a>
+        <button type="submit" class="btn btn-danger">Usuń</button>
+        <a asp-action="Index" class="btn btn-secondary">Powrót do listy</a>
     </form>
 </div>

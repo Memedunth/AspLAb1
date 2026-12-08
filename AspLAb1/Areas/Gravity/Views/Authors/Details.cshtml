@@ -1,13 +1,12 @@
 @model Author
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Szczegóły autora";
 }
 
-<h1>Details</h1>
+<h1>Szczegóły autora</h1>
 
 <div>
-    <h4>Author</h4>
     <hr />
     <dl class="row">
         <dt class="col-sm-2">@Html.DisplayNameFor(model => model.AuthorName)</dt>
@@ -15,6 +14,6 @@
     </dl>
 </div>
 <div>
-    <a asp-action="Edit" asp-route-id="@Model.AuthorId">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+    <a asp-action="Edit" asp-route-id="@Model.AuthorId" class="btn btn-primary">Edytuj</a>
+    <a asp-action="Index" class="btn btn-secondary">Powrót do listy</a>
 </div>

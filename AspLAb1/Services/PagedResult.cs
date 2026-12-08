@@ -1,9 +1,18 @@
 namespace AspLAb1.Services;
 
-/// <summary>
-/// Generic paginated result wrapper.
-/// </summary>
-public record PagedResult<T>(IReadOnlyList<T> Items, int Page, int PageSize, int TotalCount)
+public interface IPagedResult
 {
-    public int TotalPages => (int)Math.Ceiling(TotalCount / (double)PageSize);
+    int Page { get; }
+    int PageSize { get; }
+    int TotalCount { get; }
+    int TotalPages { get; }
+    bool HasPrevious { get; }
+    bool HasNext { get; }
+}
+
+public record PagedResult<T>(IReadOnlyList<T> Items, int Page, int PageSize, int TotalCount) : IPagedResult
+{
+    public int TotalPages => Math.Max(1, (int)Math.Ceiling(TotalCount / (double)PageSize));
+    public bool HasPrevious => Page > 1;
+    public bool HasNext => Page < TotalPages;
 }

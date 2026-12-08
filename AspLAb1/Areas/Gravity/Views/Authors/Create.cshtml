@@ -1,31 +1,27 @@
 @model Author
 
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Dodaj autora";
 }
 
-<h1>Create</h1>
+<h1>Dodaj autora</h1>
 
-<h4>Author</h4>
 <hr />
 <div class="row">
-    <div class="col-md-4">
+    <div class="col-md-5">
         <form asp-action="Create">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group mb-3">
-                <label asp-for="AuthorName" class="control-label"></label>
+            <div class="mb-3">
+                <label asp-for="AuthorName" class="form-label"></label>
                 <input asp-for="AuthorName" class="form-control" />
                 <span asp-validation-for="AuthorName" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
+            <div class="mt-3">
+                <button type="submit" class="btn btn-primary">Dodaj</button>
+                <a asp-action="Index" class="btn btn-secondary">Powrót do listy</a>
             </div>
         </form>
     </div>
-</div>
-
-<div>
-    <a asp-action="Index">Back to List</a>
 </div>
 
 @section Scripts {

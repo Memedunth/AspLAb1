@@ -1,41 +1,60 @@
-@model IEnumerable<Book>
+@model PagedResult<Book>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Książki (Gravity)";
+    string? search = ViewBag.Search as string;
 }
 
-<h1>Books</h1>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Książki (Gravity)</h1>
+    <a asp-action="Create" class="btn btn-primary">Dodaj nową książkę</a>
+</div>
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
+<form method="get" asp-action="Index" class="row g-2 mb-3">
+    <div class="col-md-6">
+        <input type="text" name="search" value="@search" class="form-control" placeholder="Szukaj po tytule lub autorze..." />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-primary">Szukaj</button>
+        @if (!string.IsNullOrWhiteSpace(search))
+        {
+            <a asp-action="Index" class="btn btn-outline-secondary">Wyczyść</a>
+        }
+    </div>
+</form>
+
+<table class="table table-striped table-hover align-middle">
     <thead>
         <tr>
-            <th>@Html.DisplayNameFor(model => model.Title)</th>
-            <th>@Html.DisplayNameFor(model => model.Isbn13)</th>
-            <th>@Html.DisplayNameFor(model => model.NumPages)</th>
-            <th>@Html.DisplayNameFor(model => model.PublicationDate)</th>
-            <th>@Html.DisplayNameFor(model => model.Language)</th>
-            <th>@Html.DisplayNameFor(model => model.Publisher)</th>
-            <th></th>
+            <th>Tytuł</th>
+            <th>Autorzy</th>
+            <th>ISBN-13</th>
+            <th>Język</th>
+            <th>Wydawca</th>
+            <th>Stron</th>
+            <th>Data wydania</th>
+            <th class="text-end">Akcje</th>
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model) {
+    @foreach (var item in Model.Items)
+    {
         <tr>
-            <td>@Html.DisplayFor(modelItem => item.Title)</td>
-            <td>@Html.DisplayFor(modelItem => item.Isbn13)</td>
-            <td>@Html.DisplayFor(modelItem => item.NumPages)</td>
-            <td>@Html.DisplayFor(modelItem => item.PublicationDate)</td>
-            <td>@Html.DisplayFor(modelItem => item.Language!.LanguageName)</td>
-            <td>@Html.DisplayFor(modelItem => item.Publisher!.PublisherName)</td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.BookId">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.BookId">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.BookId">Delete</a>
+            <td>@item.Title</td>
+            <td>@(item.Authors.Any() ? string.Join(", ", item.Authors.Select(a => a.AuthorName)) : "—")</td>
+            <td>@item.Isbn13</td>
+            <td>@(item.Language?.LanguageName ?? "—")</td>
+            <td>@(item.Publisher?.PublisherName ?? "—")</td>
+            <td>@item.NumPages</td>
+            <td>@item.PublicationDate</td>
+            <td class="text-end text-nowrap">
+                <a asp-action="Details" asp-route-id="@item.BookId" class="btn btn-sm btn-outline-info">Szczegóły</a>
+                <a asp-action="Edit" asp-route-id="@item.BookId" class="btn btn-sm btn-outline-secondary">Edytuj</a>
+                <a asp-action="Delete" asp-route-id="@item.BookId" class="btn btn-sm btn-outline-danger">Usuń</a>
             </td>
         </tr>
-}
+    }
     </tbody>
 </table>
+
+<partial name="_Pager" model="Model" />

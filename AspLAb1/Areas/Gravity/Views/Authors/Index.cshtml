@@ -1,31 +1,32 @@
 @model IEnumerable<Author>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Autorzy (Gravity)";
 }
 
-<h1>Authors</h1>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Autorzy</h1>
+    <a asp-action="Create" class="btn btn-primary">Dodaj nowego autora</a>
+</div>
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
+<table class="table table-striped table-hover align-middle">
     <thead>
         <tr>
             <th>@Html.DisplayNameFor(model => model.AuthorName)</th>
-            <th></th>
+            <th class="text-end">Akcje</th>
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model) {
+    @foreach (var item in Model)
+    {
         <tr>
             <td>@Html.DisplayFor(modelItem => item.AuthorName)</td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.AuthorId">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.AuthorId">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.AuthorId">Delete</a>
+            <td class="text-end text-nowrap">
+                <a asp-action="Details" asp-route-id="@item.AuthorId" class="btn btn-sm btn-outline-info">Szczegóły</a>
+                <a asp-action="Edit" asp-route-id="@item.AuthorId" class="btn btn-sm btn-outline-secondary">Edytuj</a>
+                <a asp-action="Delete" asp-route-id="@item.AuthorId" class="btn btn-sm btn-outline-danger">Usuń</a>
             </td>
         </tr>
-}
+    }
     </tbody>
 </table>

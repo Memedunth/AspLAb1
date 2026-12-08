@@ -1,0 +1,25 @@
+@model IPagedResult
+@{
+    string? search = ViewBag.Search as string;
+}
+
+<nav aria-label="Stronicowanie" class="d-flex justify-content-between align-items-center mt-3">
+    <span class="text-muted">Łącznie rekordów: <strong>@Model.TotalCount</strong></span>
+    <ul class="pagination mb-0">
+        <li class="page-item @(Model.HasPrevious ? "" : "disabled")">
+            <a class="page-link" asp-action="Index" asp-route-page="1" asp-route-search="@search" title="Pierwsza strona">&laquo;</a>
+        </li>
+        <li class="page-item @(Model.HasPrevious ? "" : "disabled")">
+            <a class="page-link" asp-action="Index" asp-route-page="@(Model.Page - 1)" asp-route-search="@search" title="Poprzednia strona">&lsaquo;</a>
+        </li>
+        <li class="page-item disabled">
+            <span class="page-link">@Model.Page / @Model.TotalPages</span>
+        </li>
+        <li class="page-item @(Model.HasNext ? "" : "disabled")">
+            <a class="page-link" asp-action="Index" asp-route-page="@(Model.Page + 1)" asp-route-search="@search" title="Następna strona">&rsaquo;</a>
+        </li>
+        <li class="page-item @(Model.HasNext ? "" : "disabled")">
+            <a class="page-link" asp-action="Index" asp-route-page="@Model.TotalPages" asp-route-search="@search" title="Ostatnia strona">&raquo;</a>
+        </li>
+    </ul>
+</nav>
