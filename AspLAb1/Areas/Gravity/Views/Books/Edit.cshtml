@@ -52,6 +52,43 @@
             </div>
         </form>
     </div>
+
+    <div class="col-md-5 offset-md-1">
+        <div class="card">
+            <div class="card-header">
+                <strong>Autorzy książki (@Model.Authors.Count)</strong>
+            </div>
+            <div class="card-body">
+                @if (Model.Authors.Any())
+                {
+                    <ul class="list-group list-group-flush">
+                        @foreach (var author in Model.Authors.OrderBy(a => a.AuthorName))
+                        {
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <a asp-controller="Authors" asp-action="Details" asp-route-id="@author.AuthorId">@author.AuthorName</a>
+                                <form asp-action="RemoveAuthor" method="post" class="d-inline">
+                                    <input type="hidden" name="bookId" value="@Model.BookId" />
+                                    <input type="hidden" name="authorId" value="@author.AuthorId" />
+                                    <button type="submit" class="btn btn-sm btn-outline-danger"
+                                            onclick="return confirm('Odpiąć autora „@author.AuthorName” od tej książki?');">
+                                        Odepnij
+                                    </button>
+                                </form>
+                            </li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p class="text-muted mb-0">Brak przypisanych autorów.</p>
+                }
+                <p class="small text-muted mt-3 mb-0">
+                    Odpięcie usuwa wyłącznie powiązanie w tabeli łączącej <code>book_author</code>
+                    (<code>DELETE FROM "book_author" WHERE "author_id" = @@p0 AND "book_id" = @@p1</code>) – sam rekord autora pozostaje w bazie.
+                </p>
+            </div>
+        </div>
+    </div>
 </div>
 
 @section Scripts {
