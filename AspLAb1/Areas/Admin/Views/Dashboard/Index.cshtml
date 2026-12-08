@@ -50,3 +50,30 @@
         }
     </tbody>
 </table>
+
+<div class="card mt-4 border-warning">
+    <div class="card-header bg-warning-subtle">
+        <strong>Scalanie zduplikowanych wydawców Gravity (transakcja ADO.NET)</strong>
+    </div>
+    <div class="card-body">
+        <p class="small text-muted">
+            Przenosi wszystkie książki z wydawcy <code>fromId</code> do <code>toId</code> i usuwa zdublowanego wydawcę w jednej transakcji (np. <code>885</code> &rarr; <code>884</code>).
+        </p>
+        <form method="post" asp-action="MergePublishers" class="row g-2 align-items-end">
+            <div class="col-md-3">
+                <label for="adminFromId" class="form-label">ID do usunięcia (fromId)</label>
+                <input id="adminFromId" type="number" name="fromId" class="form-control" placeholder="np. 885" required />
+            </div>
+            <div class="col-md-3">
+                <label for="adminToId" class="form-label">ID docelowe (toId)</label>
+                <input id="adminToId" type="number" name="toId" class="form-control" placeholder="np. 884" required />
+            </div>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-warning" onclick="return confirm('Potwierdzić transakcyjne scalenie wydawców?');">
+                    Scal wydawców
+                </button>
+                <a asp-area="Gravity" asp-controller="Reports" asp-action="Index" class="btn btn-outline-secondary">Raport wydawców</a>
+            </div>
+        </form>
+    </div>
+</div>
