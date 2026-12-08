@@ -24,6 +24,7 @@ builder.Services.AddDbContext<GravityContext>(o =>
 });
 builder.Services.AddScoped<IBookService, BookService>();
 builder.Services.AddScoped<PublisherReportRepository>();
+builder.Services.AddScoped<LoadingBenchmarkService>();
 builder.Services.AddScoped<LogActionFilter>();
 builder.Services.AddSingleton<RequestStats>();
 

@@ -1,0 +1,99 @@
+@model LoadingBenchmarkReport
+
+@{
+    ViewData["Title"] = "Benchmark ładowania EF Core (Eager / Lazy / Explicit)";
+}
+
+<h1>Pomiar ładowania danych EF Core</h1>
+<p class="text-muted">
+    Porównanie liczby zapytań SQL oraz czasu wykonania dla strony szczegółów książki
+    (<strong>#@Model.BookId – @Model.BookTitle</strong>) oraz listy 20 książek.
+</p>
+
+<form method="get" asp-action="LoadingBenchmark" class="row g-2 align-items-end mb-4">
+    <div class="col-md-3">
+        <label for="bookId" class="form-label">ID książki do pomiaru Details</label>
+        <input id="bookId" type="number" name="bookId" value="@Model.BookId" min="1" class="form-control" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Zmierz ponownie</button>
+        <a asp-controller="Books" asp-action="Details" asp-route-id="@Model.BookId" class="btn btn-outline-secondary">Wróć do książki</a>
+    </div>
+</form>
+
+<h3>1. Strona Details (książka + język + wydawca + autorzy + inne książki autorów)</h3>
+<table class="table table-striped table-bordered align-middle mb-4">
+    <thead class="table-light">
+        <tr>
+            <th>Wariant</th>
+            <th>Opis</th>
+            <th class="text-end">Zapytania SQL</th>
+            <th class="text-end">Czas [ms]</th>
+            <th class="text-end">Autorzy / Powiązane książki</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var row in Model.DetailsComparison)
+    {
+        <tr>
+            <td><strong>@row.Variant</strong></td>
+            <td class="small">@row.Description</td>
+            <td class="text-end"><span class="badge bg-primary fs-6">@row.QueryCount</span></td>
+            <td class="text-end">@row.ElapsedMs.ToString("F2")</td>
+            <td class="text-end">@row.AuthorsLoaded / @row.RelatedBooksLoaded</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<h3>2. Lista 20 książek (Index – porównanie z Części F)</h3>
+<table class="table table-striped table-bordered align-middle mb-4">
+    <thead class="table-light">
+        <tr>
+            <th>Wariant</th>
+            <th>Opis</th>
+            <th class="text-end">Zapytania SQL</th>
+            <th class="text-end">Czas [ms]</th>
+            <th class="text-end">Załadowani autorzy</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var row in Model.List20Comparison)
+    {
+        <tr>
+            <td><strong>@row.Variant</strong></td>
+            <td class="small">@row.Description</td>
+            <td class="text-end"><span class="badge @(row.QueryCount > 10 ? "bg-danger" : "bg-success") fs-6">@row.QueryCount</span></td>
+            <td class="text-end">@row.ElapsedMs.ToString("F2")</td>
+            <td class="text-end">@row.AuthorsLoaded</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<h4>Wykonane zapytania SQL (Details)</h4>
+<div class="accordion" id="sqlAccordion">
+    @for (int i = 0; i < Model.DetailsComparison.Count; i++)
+    {
+        var row = Model.DetailsComparison[i];
+        var collapseId = $"collapseSql{i}";
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#@collapseId">
+                    @row.Variant (@row.QueryCount zapytań, @row.ElapsedMs.ToString("F2") ms)
+                </button>
+            </h2>
+            <div id="@collapseId" class="accordion-collapse collapse" data-bs-parent="#sqlAccordion">
+                <div class="accordion-body">
+                    @for (int q = 0; q < row.SqlQueries.Count; q++)
+                    {
+                        <div class="mb-2">
+                            <span class="badge bg-secondary">SQL #@(q + 1)</span>
+                            <pre class="bg-light p-2 border rounded small mb-0 mt-1">@row.SqlQueries[q]</pre>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>

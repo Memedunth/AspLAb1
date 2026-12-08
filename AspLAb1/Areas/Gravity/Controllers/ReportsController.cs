@@ -7,10 +7,19 @@ namespace AspLAb1.Areas.Gravity.Controllers;
 public class ReportsController : Controller
 {
     private readonly PublisherReportRepository _repo;
+    private readonly LoadingBenchmarkService _benchmark;
 
-    public ReportsController(PublisherReportRepository repo)
+    public ReportsController(PublisherReportRepository repo, LoadingBenchmarkService benchmark)
     {
         _repo = repo;
+        _benchmark = benchmark;
+    }
+
+    public async Task<IActionResult> LoadingBenchmark(int bookId = 1)
+    {
+        var report = await _benchmark.RunAsync(bookId);
+        if (report == null) return NotFound();
+        return View(report);
     }
 
     public async Task<IActionResult> Index(string? search = null, int top = 20)
